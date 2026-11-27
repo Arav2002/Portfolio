@@ -8,7 +8,7 @@ function Slot({ i, n, pos, cardWidth, radius, step, onHover, children }) {
   const rotate = useTransform(pos, (v) => wrap(v) * step)
   const opacity = useTransform(pos, (v) => Math.max(0, Math.min(1, (n / 2 - 0.2 - Math.abs(wrap(v))) * 1.6)))
   return (
-    <motion.div className="absolute left-1/2 top-0" onMouseEnter={() => onHover(true)} onMouseLeave={() => onHover(false)} style={{ rotate, opacity, width: cardWidth, marginLeft: -cardWidth / 2, transformOrigin: `50% ${radius}px` }}>
+    <motion.div className="absolute left-1/2 top-0 cursor-grab active:cursor-grabbing" onMouseEnter={() => onHover(true)} onMouseLeave={() => onHover(false)} style={{ rotate, opacity, width: cardWidth, marginLeft: -cardWidth / 2, transformOrigin: `50% ${radius}px` }}>
       {children}
     </motion.div>
   )
@@ -49,7 +49,7 @@ export default function CircularGallery({ items, renderItem, center, cardWidth =
 
   return (
     <div
-      className="relative touch-pan-y cursor-grab select-none overflow-hidden active:cursor-grabbing"
+      className="relative touch-pan-y select-none overflow-hidden"
       style={{ height: cardHeight + drop * 0.8 }}
       onPointerDown={down}
       onPointerMove={move}
@@ -60,7 +60,7 @@ export default function CircularGallery({ items, renderItem, center, cardWidth =
         <Slot key={i} i={i} n={n} pos={pos} cardWidth={cardWidth} radius={radius} step={step} onHover={hoverCard}>{renderItem(it, i)}</Slot>
       ))}
       {center && (
-        <div style={{ top: cardHeight + drop * 0.12 }} className="pointer-events-none absolute inset-x-0 z-10 flex justify-center px-4 text-center">
+        <div style={{ top: cardHeight + drop * 0.3 }} className="pointer-events-none absolute inset-x-0 z-10 flex justify-center px-4 text-center">
           <div className="pointer-events-auto max-w-md">{center}</div>
         </div>
       )}

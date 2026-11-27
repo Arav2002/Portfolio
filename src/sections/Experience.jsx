@@ -6,8 +6,8 @@ import Img from '../components/ui/Img'
 
 function RoleCard({ job }) {
   return (
-    <article className="grid h-full overflow-hidden rounded-2xl border border-line bg-surface shadow-xl shadow-brand/15 md:grid-cols-[2fr_3fr]">
-      <div className="relative hidden md:block">
+    <article className="grid overflow-hidden rounded-2xl lg:h-full border border-line bg-surface shadow-xl shadow-brand/15 md:grid-cols-[2fr_3fr]">
+      <div className="relative h-40 shrink-0 sm:h-52 md:h-auto">
         <Img src={job.img} w={700} className="absolute inset-0 h-full w-full" alt="" />
       </div>
       <div className="flex min-h-0 flex-col overflow-hidden p-5 sm:p-8">

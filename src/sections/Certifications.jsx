@@ -12,8 +12,8 @@ export default function Certifications() {
   const [i, setI] = useState(0)
   const [hover, setHover] = useState(false)
   const small = useMediaQuery('(max-width: 639px)')
-  const cardW = small ? 290 : 400
-  const cardH = small ? 500 : 520
+  const cardW = small ? 280 : 400
+  const cardH = small ? 600 : 540
   const gap = small ? 14 : 26
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function Certifications() {
                   style={{ width: cardW, height: cardH, marginLeft: -cardW / 2 }}
                   className={`absolute left-1/2 top-0 flex flex-col overflow-hidden rounded-2xl border border-line shadow-xl shadow-brand/15 ${active ? 'bg-brand text-brand-ink' : 'cursor-pointer bg-surface text-ink'}`}
                 >
-                  <Img src={c.img} w={700} className="h-44 w-full shrink-0" alt="" />
+                  <Img src={c.img} w={700} className="h-40 w-full shrink-0 sm:h-44" alt="" />
                   <div className="flex flex-1 flex-col p-6">
                     <FaAward className="text-xl opacity-80" aria-hidden />
                     <h3 className="mt-3 font-display text-xl font-extrabold leading-snug">{c.title}</h3>

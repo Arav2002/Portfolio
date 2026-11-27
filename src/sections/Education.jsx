@@ -10,9 +10,9 @@ export default function Education() {
     <section id="education" className="section-y">
       <div className="container-x">
         <SectionHeading title="Where it started." className="!mb-6 md:!mb-8" />
-        <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {education.map((e, i) => (
-            <Reveal key={e.degree} delay={i * 0.1} className="h-full">
+            <Reveal key={e.degree} delay={i * 0.1} className="h-full md:last:col-span-2 lg:last:col-span-1">
               <ReflectiveCard>
                 <div className="relative h-56 shrink-0">
                   <Img src={e.img} w={700} className="h-full w-full" alt="" />

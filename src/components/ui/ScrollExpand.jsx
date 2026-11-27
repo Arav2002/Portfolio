@@ -11,8 +11,8 @@ export default function ScrollExpand({ image, children }) {
   const mobile = useMediaQuery('(max-width: 767px)')
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const p = useTransform(scrollYProgress, [0.05, 0.6], [0, 1], { clamp: true })
-  const width = useTransform(p, [0, 1], [mobile ? '80vw' : '50vw', '100vw'])
-  const height = useTransform(p, [0, 1], [mobile ? '50vh' : '52vh', mobile ? '74vh' : '82vh'])
+  const width = useTransform(p, [0, 1], [mobile ? '88vw' : '50vw', '100vw'])
+  const height = useTransform(p, [0, 1], [mobile ? '46vh' : '52vh', mobile ? '56vh' : '82vh'])
   const radius = useTransform(p, [0, 1], [28, 0])
 
   return (

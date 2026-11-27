@@ -38,7 +38,19 @@ function ServiceCard({ s }) {
 }
 
 export default function Skills() {
-  const small = useMediaQuery('(max-width: 639px)')
+  const wide = useMediaQuery('(min-width: 768px)')
+  const cta = (
+    <div>
+      <p className="font-display text-2xl font-extrabold sm:text-3xl">What I can build for you</p>
+      <p className="mx-auto mt-2 max-w-sm text-base leading-relaxed text-muted">From a first website to a full ERP — {wide ? 'drag the arc to browse the services.' : 'browse the services below.'}</p>
+      <button
+        onClick={() => scrollToId('contact')}
+        className="mt-4 inline-flex cursor-pointer items-center gap-2.5 rounded-xl bg-brand px-6 py-3 font-display text-sm font-bold text-brand-ink shadow-lg shadow-brand/25 transition hover:opacity-90"
+      >
+        Discuss a project <FaArrowRight />
+      </button>
+    </div>
+  )
   return (
     <section id="skills" className="section-y overflow-hidden">
       <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -66,29 +78,33 @@ export default function Skills() {
         </Reveal>
       </div>
 
-      <Reveal className="mt-10 sm:mt-14" y={50}>
-        <CircularGallery
-          items={serviceOffers}
-          cardWidth={small ? 200 : 240}
-          cardHeight={small ? 320 : 336}
-          radius={small ? 900 : 1500}
-          step={small ? 21 : 14}
-          visibleSlots={small ? 2 : 3}
-          center={
-            <div>
-              <p className="font-display text-2xl font-extrabold sm:text-3xl">What I can build for you</p>
-              <p className="mx-auto mt-2 max-w-sm text-base leading-relaxed text-muted">From a first website to a full ERP — drag the arc to browse the services.</p>
-              <button
-                onClick={() => scrollToId('contact')}
-                className="mt-4 inline-flex cursor-pointer items-center gap-2.5 rounded-xl bg-brand px-6 py-3 font-display text-sm font-bold text-brand-ink shadow-lg shadow-brand/25 transition hover:opacity-90"
-              >
-                Discuss a project <FaArrowRight />
-              </button>
+      {wide ? (
+        <Reveal className="mt-14" y={50}>
+          <CircularGallery
+            items={serviceOffers}
+            cardWidth={240}
+            cardHeight={336}
+            radius={1500}
+            step={14}
+            visibleSlots={3}
+            center={cta}
+            renderItem={(s) => <ServiceCard s={s} />}
+          />
+        </Reveal>
+      ) : (
+        <div className="mt-10">
+          <div className="container-x mb-6 text-center">{cta}</div>
+          <div className="loop-wrap overflow-hidden">
+            <div className="loop-track flex w-max" style={{ '--dur': '60s' }}>
+              {[...serviceOffers, ...serviceOffers].map((s, i) => (
+                <div key={i} className="w-[17.5rem] shrink-0 pr-4" aria-hidden={i >= serviceOffers.length}>
+                  <ServiceCard s={s} />
+                </div>
+              ))}
             </div>
-          }
-          renderItem={(s) => <ServiceCard s={s} />}
-        />
-      </Reveal>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

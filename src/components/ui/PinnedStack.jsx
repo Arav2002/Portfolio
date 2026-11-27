@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import useMediaQuery from '../../hooks/useMediaQuery'
 
 function Layer({ i, n, progress, children }) {
   const seg = 1 / Math.max(1, n - 1)
@@ -23,7 +24,16 @@ function Layer({ i, n, progress, children }) {
 export default function PinnedStack({ header, items }) {
   const ref = useRef(null)
   const n = items.length
+  const pinned = useMediaQuery('(min-width: 1024px) and (min-height: 720px)')
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  if (!pinned) {
+    return (
+      <div className="container-x section-y">
+        {header}
+        <div className="mt-6 space-y-5">{items.map((node, i) => <div key={i}>{node}</div>)}</div>
+      </div>
+    )
+  }
   return (
     <div ref={ref} style={{ height: `${100 + (n - 1) * 85}vh` }} className="relative">
       <div className="sticky top-0 flex h-screen flex-col pt-[4.75rem]">
