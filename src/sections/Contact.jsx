@@ -17,16 +17,40 @@ const links = [
   [FaGithub, 'GitHub', profile.github],
 ]
 
+const empty = { name: '', email: '', topic: topics[0], message: '' }
+
 export default function Contact() {
-  const [f, setF] = useState({ name: '', email: '', topic: topics[0], message: '' })
+  const [f, setF] = useState(empty)
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }))
 
-  // Opens the visitor's mail client with the message prefilled — no backend or third-party service involved.
-  const submit = (e) => {
+  // Sends the message to the owner's inbox through FormSubmit (no backend needed).
+  // The very first submission triggers a one-time activation email from FormSubmit to that inbox.
+  const submit = async (e) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`${f.topic} — ${f.name}`)
-    const body = encodeURIComponent(`${f.message}\n\n— ${f.name} (${f.email})`)
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: f.name,
+          email: f.email,
+          topic: f.topic,
+          message: f.message,
+          _subject: `${f.topic} — ${f.name} (portfolio)`,
+          _replyto: f.email,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || data.success === 'false' || data.success === false) throw new Error('send failed')
+      setStatus('sent')
+      setF(empty)
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -72,9 +96,17 @@ export default function Contact() {
                   <label htmlFor="c-msg" className={label}>Message</label>
                   <textarea id="c-msg" required className={`${field} min-h-32 flex-1 resize-none`} placeholder="Tell me a little about what you need…" value={f.message} onChange={set('message')} />
                 </div>
-                <SpecularButton type="submit" className="w-full">Send message <FaPaperPlane /></SpecularButton>
+                <SpecularButton type="submit" disabled={status === 'sending'} className="w-full disabled:opacity-70">
+                  {status === 'sending' ? 'Sending…' : <>Send message <FaPaperPlane /></>}
+                </SpecularButton>
+                <p role="status" aria-live="polite" className={`min-h-6 text-sm font-medium ${status === 'sent' ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
+                  {status === 'sent' && 'Thanks! Your message was sent — I’ll reply soon.'}
+                  {status === 'error' && (
+                    <>Couldn’t send right now. Please email <a className="underline" href={`mailto:${profile.email}`}>{profile.email}</a> directly.</>
+                  )}
+                </p>
               </form>
-              <div className="mt-5 grid gap-3 border-t border-line pt-5 sm:grid-cols-3">
+              <div className="mt-2 grid gap-3 border-t border-line pt-5 sm:grid-cols-3">
                 {links.map(([Icon, text, href]) => (
                   <a key={text} href={href} target="_blank" rel="noreferrer"
                     className="flex min-w-0 items-center justify-center gap-2.5 rounded-xl border border-line bg-bg px-3 py-3 text-sm font-medium transition hover:border-brand hover:text-brand">
