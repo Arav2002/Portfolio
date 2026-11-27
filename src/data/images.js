@@ -1,0 +1,32 @@
+/** Stock photography (Unsplash CDN). Swap any id for your own project screenshots. */
+export const photo = (id, w = 900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`
+
+export const IMG = {
+  code: '1555066931-4365d14bab8c',
+  codeBright: '1461749280684-dccba630e2f6',
+  laptopDesk: '1498050108023-c5249f4df085',
+  openOffice: '1504384308090-c894fdcc538d',
+  analytics: '1551288049-bebda4e38f71',
+  dashboard: '1460925895917-afdab827c52f',
+  servers: '1558494949-ef010cbdcc31',
+  globe: '1451187580459-43490279c0fa',
+  circuit: '1550751827-4bd374c3f58b',
+  security: '1563986768609-322da13575f3',
+  phone: '1512941937669-90a1b58e7e9c',
+  teamFlat: '1519389950473-47ba0277781c',
+  teamCoding: '1531482615713-2afd69097998',
+  skyscraper: '1486406146926-c627a92ad1ab',
+  shopping: '1607082348824-0a96f2a4b9da',
+  restaurant: '1414235077428-338989a2e8c0',
+  doctor: '1576091160399-112ba8d25d1d',
+  campus: '1562774053-701939374585',
+  classroom: '1580582932707-520aed937b7b',
+  books: '1503676260728-1c00da094a0b',
+  vr: '1592478411213-6153e4ebc07d',
+  network: '1544197150-b99a580bb7a8',
+  dataCenter: '1573164713988-8665fc963095',
+  deskWork: '1454165804606-c3d57bc86b40',
+  codeDark: '1556075798-4825dfaaf498',
+  engineer: '1581091226825-a6a2a5aee158',
+  robot: '1535378917042-10a22c95931a',
+}
