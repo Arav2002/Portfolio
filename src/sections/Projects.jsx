@@ -12,24 +12,27 @@ function ProjectCard({ p, i, total }) {
         <span className="absolute left-3 top-3 rounded-md bg-surface px-2.5 py-1 font-display text-xs font-bold text-ink">
           {String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
         </span>
-        {p.logo && (
-          <span className="absolute bottom-3 left-3 grid size-14 place-items-center rounded-xl bg-white p-2 shadow">
-            <img src={p.logo} alt={`${p.title} logo`} className="max-h-full max-w-full object-contain" />
-          </span>
-        )}
       </div>
       <div className="flex min-h-0 flex-1 flex-col justify-center overflow-hidden p-5 sm:p-8 lg:p-10">
         <p className="font-display text-xs font-bold uppercase tracking-widest text-brand">{p.tag}</p>
-        <h3 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">{p.title}</h3>
+        <h3 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
+          {p.href ? (
+            <a href={p.href} target="_blank" rel="noreferrer" className="group transition-colors hover:text-brand">
+              {p.logo && <img src={p.logo} alt="" className="mr-3 inline-block size-9 object-contain align-middle sm:size-10" />}
+              <span className="underline decoration-brand/30 decoration-2 underline-offset-4 transition group-hover:decoration-brand">{p.title}</span>
+              <FaArrowUpRightFromSquare className="ml-2 inline text-sm text-brand opacity-70 transition group-hover:opacity-100" aria-hidden />
+            </a>
+          ) : (
+            <span className="">
+              {p.logo && <img src={p.logo} alt="" className="mr-3 inline-block size-9 object-contain align-middle sm:size-10" />}
+              {p.title}
+            </span>
+          )}
+        </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted sm:mt-3 sm:text-base">{p.text}</p>
         <div className="mt-4 flex flex-wrap gap-1.5">
           {p.tech.map((t) => <span key={t} className="rounded-md bg-surface-2 px-2 py-1 text-xs font-medium">{t}</span>)}
         </div>
-        {p.href && (
-          <a href={p.href} target="_blank" rel="noreferrer" className="mt-5 inline-flex w-fit items-center gap-2 rounded-lg bg-brand px-4 py-2.5 font-display text-sm font-bold text-brand-ink transition hover:opacity-90">
-            Visit {p.href.replace("https://","")} <FaArrowUpRightFromSquare className="text-xs" aria-hidden />
-          </a>
-        )}
       </div>
     </article>
   )
