@@ -73,11 +73,13 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
 .wave-mask {
   -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x;
   animation: wave-mask var(--dur, 12s) linear infinite;
+  will-change: transform;
 }
 @keyframes wave-mask {
-  from { -webkit-mask-position: 0 0; mask-position: 0 0; }
-  to { -webkit-mask-position: var(--period) 0; mask-position: var(--period) 0; }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(var(--period) * -1), 0, 0); }
 }
+.loop-track { will-change: transform; backface-visibility: hidden; }
 
 @keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .float-y { animation: float-y 6s ease-in-out infinite; }

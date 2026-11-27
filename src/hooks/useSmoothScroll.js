@@ -5,7 +5,7 @@ export let lenisInstance = null
 
 export default function useSmoothScroll() {
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(pointer: coarse)').matches) return
     const lenis = new Lenis({
       lerp: 0.085,
       wheelMultiplier: 0.9,

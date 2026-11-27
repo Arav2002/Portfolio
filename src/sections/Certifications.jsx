@@ -23,13 +23,20 @@ export default function Certifications() {
   }, [hover, n])
 
   const go = (d) => setI((v) => (v + d + n) % n)
+  const touch = { x: 0, y: 0 }
+  const onTouchStart = (e) => { touch.x = e.touches[0].clientX; touch.y = e.touches[0].clientY }
+  const onTouchEnd = (e) => {
+    const dx = e.changedTouches[0].clientX - touch.x
+    const dy = e.changedTouches[0].clientY - touch.y
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1)
+  }
 
   return (
     <section id="certifications" className="section-y overflow-hidden">
       <div className="container-x">
         <SectionHeading title="Credentials I’ve earned." align="center" className="!mx-auto !mb-6 md:!mb-8" />
         <Reveal>
-          <div className="relative mx-auto w-full" style={{ height: cardH + 12 }} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+          <div className="relative mx-auto w-full touch-pan-y" style={{ height: cardH + 12 }} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
             {certifications.map((c, idx) => {
               const off = ((idx - i + n + n / 2) % n) - n / 2
               const active = off === 0

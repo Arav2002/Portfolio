@@ -28,8 +28,8 @@ export default function HorizontalScroll({ header, children }) {
   const x = useTransform(scrollYProgress, [0, 1], [0, -dist])
 
   return (
-    <section ref={section} style={{ height: `calc(100vh + ${dist}px)` }} className="relative">
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-[4.5rem]">
+    <section ref={section} style={{ height: `calc(100svh + ${dist}px)` }} className="relative">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-[4.5rem]">
         <div className="container-x w-full">{header}</div>
         <motion.div
           ref={track}

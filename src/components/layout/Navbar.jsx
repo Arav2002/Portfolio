@@ -40,7 +40,7 @@ export default function Navbar({ theme, toggleTheme }) {
           borderRadius: full ? '0px' : '22px',
         }}
         transition={{ type: 'spring', stiffness: 220, damping: 30 }}
-        className="pointer-events-auto border border-white/50 bg-white/45 shadow-lg shadow-brand/10 backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-white/5"
+        className="pointer-events-auto border border-white/50 bg-white/45 shadow-lg shadow-brand/10 backdrop-blur-md sm:backdrop-blur-xl sm:backdrop-saturate-150 dark:border-white/10 dark:bg-white/5"
       >
         <nav className="flex h-14 items-center justify-between px-4 sm:px-6">
           <button onClick={() => go('home')} className="cursor-pointer font-display text-lg font-extrabold tracking-tight" aria-label="Home">

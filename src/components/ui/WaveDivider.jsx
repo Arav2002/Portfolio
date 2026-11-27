@@ -16,12 +16,13 @@ export default function WaveDivider({ position = 'top', color = 'var(--bg)', dur
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute left-0 right-0 z-10"
+      className="pointer-events-none absolute left-0 right-0 z-10 overflow-hidden"
       style={{ [position]: -1, height: h, transform: flip ? 'scaleY(-1)' : undefined }}
     >
       <div
-        className="wave-mask h-full w-full"
+        className="wave-mask h-full"
         style={{
+          width: `calc(100% + ${period}px)`,
           backgroundColor: color,
           WebkitMaskImage: mask,
           maskImage: mask,

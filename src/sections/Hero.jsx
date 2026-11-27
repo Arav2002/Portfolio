@@ -12,7 +12,7 @@ export default function Hero() {
 
   return (
     <section id="home" ref={ref} className="relative isolate h-[100svh] min-h-[34rem] overflow-hidden pt-[4.5rem]">
-      <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 size-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/15 blur-[110px] dark:hidden" />
+      <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 size-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(91,63,212,0.2),transparent)] dark:hidden" />
 
       <div className="relative h-full">
         <motion.div
@@ -34,7 +34,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2, ease }}
-          className="absolute bottom-0 left-1/2 z-10 h-[68%] w-auto sm:h-[94%] max-w-none -translate-x-1/2 object-contain drop-shadow-[0_20px_30px_rgba(91,63,212,0.25)] dark:drop-shadow-none"
+          className="absolute bottom-0 left-1/2 z-10 h-[68%] w-auto sm:h-[94%] max-w-none -translate-x-1/2 object-contain sm:drop-shadow-[0_20px_30px_rgba(91,63,212,0.25)] sm:dark:drop-shadow-none"
           fetchPriority="high"
         />
       </div>
