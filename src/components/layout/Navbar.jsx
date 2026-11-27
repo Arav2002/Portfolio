@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FaBars, FaDownload, FaMoon, FaSun, FaXmark } from 'react-icons/fa6'
+import { FaBars, FaMoon, FaSun, FaXmark } from 'react-icons/fa6'
 import { navLinks, profile } from '../../data/portfolio'
 import { scrollToId } from '../../hooks/useSmoothScroll'
 
@@ -76,7 +76,6 @@ export default function Navbar({ theme, toggleTheme }) {
               className="group relative hidden items-center gap-2 overflow-hidden rounded-[0.7rem] bg-brand px-4 py-2 font-display text-sm font-bold text-brand-ink shadow-md shadow-brand/30 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/40 active:translate-y-0 sm:inline-flex"
             >
               <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/40 transition-transform duration-700 group-hover:translate-x-[300%]" />
-              <FaDownload className="relative transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden />
               <span className="relative">Resume</span>
             </a>
             <button onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open} className="grid size-9 cursor-pointer place-items-center rounded-[0.7rem] border border-line bg-surface/70 lg:hidden">

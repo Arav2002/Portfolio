@@ -71,8 +71,8 @@ export default function Skills() {
           items={serviceOffers}
           cardWidth={small ? 200 : 240}
           cardHeight={small ? 320 : 336}
-          radius={small ? 700 : 1100}
-          step={small ? 22 : 16}
+          radius={small ? 900 : 1500}
+          step={small ? 21 : 14}
           visibleSlots={small ? 2 : 3}
           center={
             <div>
