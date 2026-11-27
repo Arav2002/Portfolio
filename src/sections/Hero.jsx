@@ -21,7 +21,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease }}
-          className="pointer-events-none absolute left-1/2 top-[27%] w-full -translate-x-1/2 -translate-y-1/2 select-none sm:top-1/2 text-center font-display font-extrabold leading-[0.86] tracking-tight"
+          className="pointer-events-none absolute left-1/2 top-[calc(13.4vw+1.6rem)] w-full -translate-x-1/2 -translate-y-1/2 select-none sm:top-1/2 text-center font-display font-extrabold leading-[0.86] tracking-tight"
         >
           <div className="text-[clamp(2.6rem,15.5vw,11rem)] text-ink sm:text-[clamp(2.6rem,12.5vw,11rem)]">{profile.firstName}</div>
           <div className="text-[clamp(2.6rem,15.5vw,11rem)] text-brand/30 sm:text-[clamp(2.6rem,12.5vw,11rem)]">{profile.lastName}</div>
@@ -34,7 +34,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2, ease }}
-          className="absolute bottom-0 left-1/2 z-10 h-[68%] w-auto sm:h-[94%] max-w-none -translate-x-1/2 object-contain sm:drop-shadow-[0_20px_30px_rgba(91,63,212,0.25)] sm:dark:drop-shadow-none"
+          className="absolute bottom-0 left-1/2 z-10 h-[78%] w-auto sm:h-[94%] max-w-none -translate-x-1/2 object-contain sm:drop-shadow-[0_20px_30px_rgba(91,63,212,0.25)] sm:dark:drop-shadow-none"
           fetchPriority="high"
         />
       </div>
