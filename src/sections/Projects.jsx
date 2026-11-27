@@ -17,10 +17,10 @@ function ProjectCard({ p, i, total }) {
         <p className="font-display text-xs font-bold uppercase tracking-widest text-brand">{p.tag}</p>
         <h3 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
           {p.href ? (
-            <a href={p.href} target="_blank" rel="noreferrer" className="group transition-colors hover:text-brand">
+            <a href={p.href} target="_blank" rel="noreferrer" className="">
               {p.logo && <img src={p.logo} alt="" className="mr-3 inline-block size-9 object-contain align-middle sm:size-10" />}
-              <span className="underline decoration-brand/30 decoration-2 underline-offset-4 transition group-hover:decoration-brand">{p.title}</span>
-              <FaArrowUpRightFromSquare className="ml-2 inline text-sm text-brand opacity-70 transition group-hover:opacity-100" aria-hidden />
+              <span>{p.title}</span>
+              <FaArrowUpRightFromSquare className="ml-2 inline text-sm text-brand" aria-hidden />
             </a>
           ) : (
             <span className="">
